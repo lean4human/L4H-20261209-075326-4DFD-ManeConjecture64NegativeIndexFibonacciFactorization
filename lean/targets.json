@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075326-4DFD-ManeConjecture64NegativeIndexFibonacciFactorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every pair of integers $k\\ge 2$ and $2\\le s\\le k+1$, the following polynomial identity holds in $\\mathbb Z[x]$.\n$$\n\\mathcal F_{-sk,k}(x)=-x(x^k+1)^{s-2}(x^k+s).\n$$",
+          "title": "Mane’s Conjecture 6.4 on the factorization of negative-index k-generalized Fibonacci polynomials",
+          "value": "The factorization determines every complex root of $\\mathcal F_{-sk,k}$ and its multiplicity in the stated range. In particular, the largest value of $|x|^k$ among its nonzero complex roots is $s$."
+        },
+        "zh": {
+          "statement": "证明对每一对满足 $k\\ge 2$ 和 $2\\le s\\le k+1$ 的整数 $k,s$，下列多项式恒等式在 $\\mathbb Z[x]$ 中成立。\n$$\n\\mathcal F_{-sk,k}(x)=-x(x^k+1)^{s-2}(x^k+s).\n$$",
+          "title": "Mane 猜想 6.4：负下标 k 阶广义斐波那契多项式的因式分解",
+          "value": "该因式分解确定了给定范围内 $\\mathcal F_{-sk,k}$ 的全部复根及其重数。其中非零复根的 $|x|^k$ 最大值为 $s$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. R. Mane"
+        ],
+        "locator": "arXiv:2507.11596v4, §6, Conjecture 6.4, equation (6.4), printed p. 19. The recurrence and initial values are on p. 2, equations (1.2)–(1.3).",
+        "path": "README.md",
+        "prior_credit": "Mane gives the backward generating series in §3.1, equations (3.1)–(3.2), and derives the case s = 2 in item 5 after equation (3.2) on p. 10. The general identity is stated as Conjecture 6.4. TrureTuring’s fixed Lean declaration NegativeIndexFibonacciFactorization.result proves the identity throughout the conjectured range.",
+        "revision": "7fa362ed2bd3f79d4151dfb0c8492a350994337f",
+        "sha256": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2"
+      },
+      "state": "preparing",
+      "target_digest": "097463e6fdf928b266f47bc93eb4e6a191fa6aef57e0afdfea3ed7fc6aec5da8"
+    }
+  }
 }
