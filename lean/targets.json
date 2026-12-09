@@ -24,6 +24,30 @@
           "value": "该因式分解确定了给定范围内 $\\mathcal F_{-sk,k}$ 的全部复根及其重数。其中非零复根的 $|x|^k$ 最大值为 $s$。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial block ends at n = 2 − k and the first recurrence step is at n = 1 − k. For s = 2 the middle factor is one. The conjecture includes s = k + 1 and its minimum k = 2, for which s takes both values 2 and 3.",
+        "correspondence": {
+          "conclusion": "The polynomial F_{−sk,k} equals −X(X^k + 1)^(s − 2)(X^k + s). The conjecture asserts a polynomial identity, which entails the corresponding equality at every substitution for X.",
+          "correspondence": "At m = 0 and 1 ≤ m < k the branches give the k initial values. At m ≥ k, the subtraction sum uses j = k − (i + 1) for i in Fin (k − 1), so its recursive index is m − j. At n = −sk the cast and toNat give m = 1 + sk exactly.",
+          "definitions": "The polynomial F_{n,k} is formed in ℤ[X] from the paper's initial values and downward recurrence. The Lean sequence maneBackward uses the natural index m = 1 − n, and maneF converts the signed index back to that sequence.",
+          "hypotheses": "The source requires the integers k ≥ 2 and 2 ≤ s ≤ k + 1 and sets n = −sk. The positive bounds permit quantification over naturals while n retains its integer sign.",
+          "reviewer": "site-review-o7xfqWHuoGGtnnxurlMAxubt8ckZ_GRKbHWcNKpPgoU",
+          "scope": "The target covers equation (6.4) with inclusive endpoints. Mane derives the case s = 2 and states the general identity as Conjecture 6.4. The adjacent assertion about s ≥ k + 2 and the root-amplitude claims have their own scopes. TrureTuring proves precisely the in-range identity.",
+          "source_statement": "S. R. Mane, Identically vanishing k-generalized Fibonacci polynomials, arXiv:2507.11596v4, §6, printed and PDF page 19, Conjecture 6.4, equation (6.4). The initial values and the backwards recurrence are on page 2, equations (1.2)–(1.3) and adjoining text."
+        },
+        "dependencies": "The definitions use the initial values following (1.2) and recurrence (1.3), with equality (6.4) as the proof obligation. The target uses Mathlib polynomial operations, finite sums and natural-number termination. The solution supplies a separate bridge to the fixed TrureTuring declaration.",
+        "domains": "The family uses integer indices n and integers k and s in their stated ranges. Lean uses ℕ for k, s and the backward index m, ℤ for n and coefficients, and Polynomial ℤ for both sides of the identity.",
+        "evidence": {
+          "audit_sha256": "a3b364c481f0d29cea5d0ba5b8cf431f13ce1eec7baa6d831d781c6e263cefa1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea2a2acd2f0b0269c306a4b772df19363fb1db646301762434d41c27b5955111"
+        },
+        "nonvacuity": "The guards admit k = 2 with s = 2 and s = 3. For example the backward recurrence gives F_{−4,2} = −X(X² + 2). For any admitted k and s the proposed product has leading coefficient −1 and degree 1 + k(s − 1).",
+        "preparer": "site-publication-7fa362ed2bd3f79d4151dfb0c8492a350994337f",
+        "reviewer": "site-review-o7xfqWHuoGGtnnxurlMAxubt8ckZ_GRKbHWcNKpPgoU",
+        "source_sha256": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2",
+        "target_digest": "097463e6fdf928b266f47bc93eb4e6a191fa6aef57e0afdfea3ed7fc6aec5da8"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "7fa362ed2bd3f79d4151dfb0c8492a350994337f",
         "sha256": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "097463e6fdf928b266f47bc93eb4e6a191fa6aef57e0afdfea3ed7fc6aec5da8"
     }
   }
