@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero block maps n = 0 to m = 1 and n = 2 − k to m = k − 1. The next m is k, the first recursive case.",
+      "clause": "polynomial-domain-and-initial-values",
+      "conclusion": "The branch values become F_{1,k} = 1 and F_{n,k} = 0 at every integer index 2 − k ≤ n ≤ 0.",
+      "definitions": "At m = 0, maneBackward returns the unit polynomial. At 1 ≤ m < k, it returns the zero polynomial. The codomain is Polynomial ℤ.",
+      "dependencies": "The source is the initial-value convention immediately following (1.2), page 2. Mathlib supplies the unit and zero in ℤ[X].",
+      "hypotheses": "The parameter k is at least two and each of the cited initial indices satisfies n ≤ 1, so 1 − n is nonnegative.",
+      "nonvacuity": "For k = 2 the zero block contains n = 0 and the unit polynomial at n = 1 gives a distinct second initial value.",
+      "quantifiers": "For each integer k ≥ 2, the values specify all k indices from 2 − k through 1.",
+      "scope_and_credit": "These initial values are stated by Mane on page 2 together with the recurrence credited there to Hoggatt and Bicknell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = k, the leading index is zero and the sum reads m = 1,…,k − 1, so F_{1−k,k} = 1.",
+      "clause": "backward-recurrence",
+      "conclusion": "The step subtracts exactly the sum of X^j times F_{n+j,k} from F_{n+k,k}, as in equation (1.3).",
+      "definitions": "With m = 1 − n, the leading index is m − k. The Fin (k − 1) index i chooses j = k − (i + 1), and m − j = m − k + (i + 1).",
+      "dependencies": "Equation (1.3) rearranges (1.2) using coefficient one on F_{n−k,k}. The finite reindexing and decreasing natural argument preserve that recurrence.",
+      "hypotheses": "The guard k ≤ m is equivalent to n ≤ 1 − k. Positivity of k and 1 ≤ j ≤ k − 1 ensure smaller, nonnegative recursive indices.",
+      "nonvacuity": "For k = 2 the sum has one term. Advancing from m = 2 to m = 3 gives F_{−2,2} = −X.",
+      "quantifiers": "For each k ≥ 2 and every integer n ≤ 1 − k, the recursive sum covers all k − 1 integers j from 1 through k − 1.",
+      "scope_and_credit": "This definition encodes the portion n ≤ 1 of Mane's polynomial family, which contains the initial values and every index needed by Conjecture 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes both s = 2 and s = k + 1. The bracketed range ends immediately before s = k + 2.",
+      "clause": "parameter-range-and-index",
+      "conclusion": "For each allowed pair the left-hand side is the polynomial at the exact index n = −sk, as required by equation (6.4).",
+      "definitions": "The product s * k is cast to ℤ before taking its negative. The ensuing maneF call takes (1 − n).toNat, which is 1 + sk at this index.",
+      "dependencies": "The quantified interval is in Conjecture 6.4. The left-hand side uses maneF and the initial-value and recurrence definitions from page 2.",
+      "hypotheses": "The restrictions 2 ≤ k, 2 ≤ s and s ≤ k + 1 are exactly the bounds on k and the inclusive interval for s on page 19.",
+      "nonvacuity": "The choice k = 2 and s = 2 satisfies all guards and evaluates the polynomial at the strictly negative index −4.",
+      "quantifiers": "The target universally quantifies k and then s, with every integer pair in the source range represented by its natural-number pair.",
+      "scope_and_credit": "The in-range assertion is Mane's Conjecture 6.4. The beyond-range failure mentioned in the same sentence forms a separate claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s = 2, the factor (X^k + 1)^0 equals one, giving the paper's previously derived −X(X^k + 2). At s = k + 1 its exponent is k − 1.",
+      "clause": "factorization-identity",
+      "conclusion": "The sign, the factor X, the power of X^k + 1 and the factor X^k + s match equation (6.4) term for term.",
+      "definitions": "The right-hand side uses the polynomial X, the ordinary nonnegative exponent s − 2, and the constant polynomial C (s : ℤ).",
+      "dependencies": "This obligation uses equation (6.4) and the backward recurrence for its left-hand side. The fixed Lean result proves it using power series coefficients.",
+      "hypotheses": "The lower bound s ≥ 2 makes natural subtraction exact in the exponent. All factors live in the same integer-coefficient polynomial ring.",
+      "nonvacuity": "The product has coefficient −s at degree one and leading coefficient −1, so it prescribes a nonzero polynomial for every admissible pair.",
+      "quantifiers": "The equality holds as a single polynomial identity for each admitted k and s, with X the formal indeterminate.",
+      "scope_and_credit": "Mane gives the s = 2 calculation in §3.1 and poses the full identity as Conjecture 6.4. TrureTuring's fixed result proves that identity for both endpoints and every integer s between them.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea2a2acd2f0b0269c306a4b772df19363fb1db646301762434d41c27b5955111",
+  "repository": "lean4human/L4H-20261209-075326-4DFD-ManeConjecture64NegativeIndexFibonacciFactorization",
+  "reviewer_operation": "site-review-o7xfqWHuoGGtnnxurlMAxubt8ckZ_GRKbHWcNKpPgoU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the definitions and initial values on page 2 and read the full statement and adjoining text of Conjecture 6.4 on page 19 of arXiv:2507.11596v4. The frozen manuscript and both publication languages preserve the recurrence, the integer range and all three factors. The Lean target preserves the signed index with m = 1 − n and has the same bounds and equality in Polynomial ℤ. The paper derives s = 2 from (3.2) on page 10 and lists low-index formulas in (6.3). The original full-range conjecture is credited to Mane and the full Lean proof to TrureTuring. The root observations after (6.4), its beyond-range assertion, and the separate statements in Conjectures 6.5 and 6.6 have distinct locators. The supplied public and administrative snapshots and numbered queue identify this record and the separate 6.6 attainment record.",
+  "source_digest": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2",
+  "target_id": "proposition"
+}

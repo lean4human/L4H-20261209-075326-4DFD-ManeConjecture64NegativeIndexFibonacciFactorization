@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$, take $x$ to be an indeterminate and define the $k$-generalized Fibonacci polynomials with initial values\n$$\n\\mathcal F_{1,k}(x)=1,\\qquad \\mathcal F_{n,k}(x)=0\\quad (-(k-2)\\le n\\le 0).\n$$",
+      "id": "polynomial-domain-and-initial-values",
+      "lean_fragment": "noncomputable def maneBackward (k m : ℕ) : Polynomial ℤ :=\n  if m = 0 then 1\n  else if 0 < k ∧ k ≤ m then\n    maneBackward k (m - k) -\n      ∑ j : Fin (k - 1), X ^ (k - (j.val + 1)) * maneBackward k (m - k + (j.val + 1))\n  else 0\ntermination_by m\ndecreasing_by\n  · omega\n  · have hj := Fin.isLt j\n    omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\le 1-k$, extend them to lower indices by the recurrence\n$$\n\\mathcal F_{n,k}(x)=\\mathcal F_{n+k,k}(x)-\\sum_{j=1}^{k-1} x^j\\,\\mathcal F_{n+j,k}(x).\n$$",
+      "id": "backward-recurrence",
+      "lean_fragment": "else if 0 < k ∧ k ≤ m then\n    maneBackward k (m - k) -\n      ∑ j : Fin (k - 1), X ^ (k - (j.val + 1)) * maneBackward k (m - k + (j.val + 1))\n  else 0\ntermination_by m\ndecreasing_by\n  · omega\n  · have hj := Fin.isLt j\n    omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every pair of integers $k\\ge 2$ and $2\\le s\\le k+1$, the following polynomial identity holds in $\\mathbb Z[x]$.",
+      "id": "parameter-range-and-index",
+      "lean_fragment": "noncomputable def maneF (k : ℕ) (n : ℤ) : Polynomial ℤ :=\n  maneBackward k (1 - n).toNat\n\n/-- Mane, arXiv:2507.11596v4, Conjecture 6.4, equation (6.4). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ s : ℕ, 2 ≤ s → s ≤ k + 1 →\n    maneF k (-((s * k : ℕ) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every pair of integers $k\\ge 2$ and $2\\le s\\le k+1$, the following polynomial identity holds in $\\mathbb Z[x]$.\n$$\n\\mathcal F_{-sk,k}(x)=-x(x^k+1)^{s-2}(x^k+s).\n$$",
+      "id": "factorization-identity",
+      "lean_fragment": "maneF k (-((s * k : ℕ) : ℤ)) =\n      -X * (X ^ k + 1) ^ (s - 2) * (X ^ k + C (s : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7fa362ed2bd3f79d4151dfb0c8492a350994337f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the equality in ℤ[X] for every k ≥ 2 and 2 ≤ s ≤ k + 1. The three displayed factors give the complex roots and their multiplicities, including a nonzero root amplitude of s.",
+      "credit": "S. R. Mane states Conjecture 6.4 in arXiv:2507.11596v4 and works out the case s = 2 in §3.1. TrureTuring's fixed NegativeIndexFibonacciFactorization.result proves the full identity by formal power series coefficient extraction.",
+      "motivation": "Mane studies the factors and complex roots of the k-generalized Fibonacci polynomials obtained by iterating the recurrence downwards. Equation (6.4) predicts the entire factorization at negative multiples of k within the stated range.",
+      "statement": "Prove that for every pair of integers $k\\ge 2$ and $2\\le s\\le k+1$, the following polynomial identity holds in $\\mathbb Z[x]$.\n$$\n\\mathcal F_{-sk,k}(x)=-x(x^k+1)^{s-2}(x^k+s).\n$$",
+      "title": "Mane’s Conjecture 6.4 on the factorization of negative-index k-generalized Fibonacci polynomials"
+    },
+    "zh": {
+      "contribution": "目标对每个 k ≥ 2 和 2 ≤ s ≤ k + 1，在整数系数多项式环中陈述此恒等式。三个因式确定复根及重数，非零复根的最大振幅为 s。",
+      "credit": "S. R. Mane 在 arXiv:2507.11596v4 提出该版猜想 6.4，并在第 3.1 节推导 s = 2。TrureTuring 的固定声明 NegativeIndexFibonacciFactorization.result 用形式幂级数取系数证明整个范围。",
+      "motivation": "Mane 研究向下递推所得的 k 阶广义斐波那契多项式的因式与复根，式 (6.4) 给出指定范围内负下标为 k 的倍数时的完整因式分解猜想。",
+      "statement": "证明对每一对满足 $k\\ge 2$ 和 $2\\le s\\le k+1$ 的整数 $k,s$，下列多项式恒等式在 $\\mathbb Z[x]$ 中成立。\n$$\n\\mathcal F_{-sk,k}(x)=-x(x^k+1)^{s-2}(x^k+s).\n$$",
+      "title": "Mane 猜想 6.4：负下标 k 阶广义斐波那契多项式的因式分解"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075326-4DFD-ManeConjecture64NegativeIndexFibonacciFactorization",
+  "review_scope": {
+    "boundary_cases": "The initial block ends at n = 2 − k and the first recurrence step is at n = 1 − k. For s = 2 the middle factor is one. The conjecture includes s = k + 1 and its minimum k = 2, for which s takes both values 2 and 3.",
+    "correspondence": {
+      "conclusion": "The polynomial F_{−sk,k} equals −X(X^k + 1)^(s − 2)(X^k + s). The conjecture asserts a polynomial identity, which entails the corresponding equality at every substitution for X.",
+      "correspondence": "At m = 0 and 1 ≤ m < k the branches give the k initial values. At m ≥ k, the subtraction sum uses j = k − (i + 1) for i in Fin (k − 1), so its recursive index is m − j. At n = −sk the cast and toNat give m = 1 + sk exactly.",
+      "definitions": "The polynomial F_{n,k} is formed in ℤ[X] from the paper's initial values and downward recurrence. The Lean sequence maneBackward uses the natural index m = 1 − n, and maneF converts the signed index back to that sequence.",
+      "hypotheses": "The source requires the integers k ≥ 2 and 2 ≤ s ≤ k + 1 and sets n = −sk. The positive bounds permit quantification over naturals while n retains its integer sign.",
+      "reviewer": "site-review-o7xfqWHuoGGtnnxurlMAxubt8ckZ_GRKbHWcNKpPgoU",
+      "scope": "The target covers equation (6.4) with inclusive endpoints. Mane derives the case s = 2 and states the general identity as Conjecture 6.4. The adjacent assertion about s ≥ k + 2 and the root-amplitude claims have their own scopes. TrureTuring proves precisely the in-range identity.",
+      "source_statement": "S. R. Mane, Identically vanishing k-generalized Fibonacci polynomials, arXiv:2507.11596v4, §6, printed and PDF page 19, Conjecture 6.4, equation (6.4). The initial values and the backwards recurrence are on page 2, equations (1.2)–(1.3) and adjoining text."
+    },
+    "dependencies": "The definitions use the initial values following (1.2) and recurrence (1.3), with equality (6.4) as the proof obligation. The target uses Mathlib polynomial operations, finite sums and natural-number termination. The solution supplies a separate bridge to the fixed TrureTuring declaration.",
+    "domains": "The family uses integer indices n and integers k and s in their stated ranges. Lean uses ℕ for k, s and the backward index m, ℤ for n and coefficients, and Polynomial ℤ for both sides of the identity.",
+    "nonvacuity": "The guards admit k = 2 with s = 2 and s = 3. For example the backward recurrence gives F_{−4,2} = −X(X² + 2). For any admitted k and s the proposed product has leading coefficient −1 and degree 1 + k(s − 1).",
+    "preparer": "site-publication-7fa362ed2bd3f79d4151dfb0c8492a350994337f",
+    "reviewer": "site-review-o7xfqWHuoGGtnnxurlMAxubt8ckZ_GRKbHWcNKpPgoU",
+    "source_sha256": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2",
+    "target_digest": "097463e6fdf928b266f47bc93eb4e6a191fa6aef57e0afdfea3ed7fc6aec5da8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "arXiv:2507.11596v4, §6, Conjecture 6.4, equation (6.4), printed p. 19. The recurrence and initial values are on p. 2, equations (1.2)–(1.3).",
+    "path": "README.md",
+    "prior_credit": "Mane gives the backward generating series in §3.1, equations (3.1)–(3.2), and derives the case s = 2 in item 5 after equation (3.2) on p. 10. The general identity is stated as Conjecture 6.4. TrureTuring’s fixed Lean declaration NegativeIndexFibonacciFactorization.result proves the identity throughout the conjectured range.",
+    "revision": "7fa362ed2bd3f79d4151dfb0c8492a350994337f",
+    "sha256": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2"
+  },
+  "source_digest": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2",
+  "sources": {
+    "README.md": {
+      "sha256": "c37484a95cc37eaf803e27ac4a7530c9aa0ca2f8dea1c50d00844542f217bec2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The backward sequence for Mane's recurrence, indexed by `m = 1 - n`. -/\nnoncomputable def maneBackward (k m : ℕ) : Polynomial ℤ :=\n  if m = 0 then 1\n  else if 0 < k ∧ k ≤ m then\n    maneBackward k (m - k) -\n      ∑ j : Fin (k - 1), X ^ (k - (j.val + 1)) * maneBackward k (m - k + (j.val + 1))\n  else 0\ntermination_by m\ndecreasing_by\n  · omega\n  · have hj := Fin.isLt j\n    omega\n\n/-- Mane's polynomial at index `n ≤ 1` for `k ≥ 2`. -/\nnoncomputable def maneF (k : ℕ) (n : ℤ) : Polynomial ℤ :=\n  maneBackward k (1 - n).toNat\n\n/-- Mane, arXiv:2507.11596v4, Conjecture 6.4, equation (6.4). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ s : ℕ, 2 ≤ s → s ≤ k + 1 →\n    maneF k (-((s * k : ℕ) : ℤ)) =\n      -X * (X ^ k + 1) ^ (s - 2) * (X ^ k + C (s : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "097463e6fdf928b266f47bc93eb4e6a191fa6aef57e0afdfea3ed7fc6aec5da8"
+  },
+  "target_id": "proposition"
+}
